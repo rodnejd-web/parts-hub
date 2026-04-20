@@ -151,31 +151,44 @@ function initUrl(){
   if(apiUrl)loadFromSheet();
 }
 
-async function loadFromSheet(){
+function loadFromSheet(){
   apiUrl=document.getElementById('apiUrl').value.trim();
   if(!apiUrl){alert('Apps Script URL을 먼저 입력해주세요.');return;}
   localStorage.setItem('sheet_api_url',apiUrl);
   document.getElementById('grid').innerHTML='<div class="loading">구글 시트에서 불러오는 중...</div>';
   setDot('');
-  try{
-    const res=await fetch(apiUrl,{method:'GET',redirect:'follow'});
-    if(!res.ok)throw new Error('HTTP '+res.status);
-    const data=await res.json();
+
+  const callbackName='_cb'+Date.now();
+  const script=document.createElement('script');
+
+  const timer=setTimeout(()=>{
+    setDot('err');
+    document.getElementById('grid').innerHTML='<div class="empty">연결 시간 초과. URL과 배포 설정을 다시 확인해주세요.</div>';
+    cleanup();
+  },8000);
+
+  window[callbackName]=function(data){
+    clearTimeout(timer);
     items=(data.items||[]).map((it,i)=>({...it,id:i+1}));
     setDot('ok');
     render();
-  }catch(err){
-    console.error(err);
+    cleanup();
+  };
+
+  script.onerror=function(){
+    clearTimeout(timer);
     setDot('err');
-    document.getElementById('grid').innerHTML=`<div class="empty">
-      연결 실패. 아래를 확인해주세요.<br><br>
-      ✅ URL이 <b>/exec</b> 로 끝나는지<br>
-      ✅ 액세스 권한: <b>모든 사용자</b> (익명 포함)<br>
-      ✅ 배포 후 <b>권한 승인</b> 완료 여부<br>
-      ✅ <b>새 배포</b>로 다시 만들었는지<br><br>
-      <small style="color:#bbb">오류: ${err.message}</small>
-    </div>`;
+    document.getElementById('grid').innerHTML='<div class="empty">연결 실패.<br>Apps Script URL과 배포 설정을 확인해주세요.</div>';
+    cleanup();
+  };
+
+  function cleanup(){
+    delete window[callbackName];
+    if(script.parentNode)script.parentNode.removeChild(script);
   }
+
+  script.src=apiUrl+'?callback='+callbackName;
+  document.head.appendChild(script);
 }
 
 function setDot(s){const d=document.getElementById('statusDot');d.className='status-dot'+(s?' '+s:'');}
