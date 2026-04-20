@@ -33,13 +33,16 @@ header h1{font-size:17px;font-weight:600}
 .cnt{font-size:10px;background:#e8f0fb;color:#1a5cb8;padding:1px 6px;border-radius:8px;margin-left:4px}
 .main{padding:18px 24px}
 .sec-title{font-size:12px;color:#777;margin-bottom:12px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
-.card{background:#fff;border:1px solid #dde3ea;border-radius:8px;padding:14px;position:relative}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.card{background:#fff;border:1px solid #dde3ea;border-radius:8px;overflow:hidden;position:relative}
 .card:hover{box-shadow:0 2px 8px rgba(0,0,0,.07)}
-.card-del{position:absolute;top:8px;right:8px;width:20px;height:20px;border-radius:50%;background:#fee;border:1px solid #fcc;color:#c0392b;font-size:12px;cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .15s;z-index:1}
+.card-del{position:absolute;top:8px;right:8px;width:22px;height:22px;border-radius:50%;background:rgba(0,0,0,.45);color:#fff;font-size:12px;cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .15s;z-index:2}
 .card:hover .card-del{opacity:1}
+.card-img{width:100%;height:140px;object-fit:cover;display:block;background:#f0f4f8}
+.card-img-placeholder{width:100%;height:100px;display:flex;align-items:center;justify-content:center;font-size:32px;background:#f7f9fc}
+.card-body{padding:12px 14px}
 .card-top{display:flex;align-items:center;gap:9px;margin-bottom:8px}
-.icon{width:36px;height:36px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0}
+.icon{width:34px;height:34px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
 .icon.blue{background:#e8f0fb}.icon.green{background:#e8f5ee}.icon.orange{background:#fff3e8}
 .card-name{font-size:13px;font-weight:600;color:#1a3a5c;line-height:1.3}
 .card-spec{font-size:11px;color:#999;margin-top:1px}
@@ -49,7 +52,7 @@ header h1{font-size:17px;font-weight:600}
 .badge.hygiene{background:#fff3e8;color:#c05a10}
 .card-desc{font-size:11px;color:#666;line-height:1.5;margin-bottom:10px}
 .links{display:flex;gap:5px;flex-wrap:wrap}
-.link-btn{font-size:11px;padding:4px 9px;border-radius:4px;border:1px solid #ccd4de;background:#f7f9fc;color:#1a3a5c;text-decoration:none;transition:background .15s;display:inline-block}
+.link-btn{font-size:11px;padding:4px 9px;border-radius:4px;border:1px solid #ccd4de;background:#f7f9fc;color:#1a3a5c;text-decoration:none;display:inline-block;transition:background .15s}
 .link-btn.coupang{border-color:#e8373a;color:#e8373a}.link-btn.coupang:hover{background:#e8373a;color:#fff}
 .link-btn.naver{border-color:#03c75a;color:#03c75a}.link-btn.naver:hover{background:#03c75a;color:#fff}
 .link-btn.custom{border-color:#7c5cbf;color:#7c5cbf}.link-btn.custom:hover{background:#7c5cbf;color:#fff}
@@ -57,7 +60,7 @@ header h1{font-size:17px;font-weight:600}
 .loading{text-align:center;padding:36px;color:#888;font-size:13px}
 .overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:100;align-items:center;justify-content:center}
 .overlay.show{display:flex}
-.modal{background:#fff;border-radius:10px;padding:24px;width:480px;max-width:96vw;max-height:90vh;overflow-y:auto}
+.modal{background:#fff;border-radius:10px;padding:24px;width:500px;max-width:96vw;max-height:90vh;overflow-y:auto}
 .modal h2{font-size:16px;font-weight:600;color:#1a3a5c;margin-bottom:18px}
 .form-row{margin-bottom:13px}
 .form-row label{display:block;font-size:12px;color:#555;margin-bottom:4px;font-weight:500}
@@ -75,6 +78,15 @@ header h1{font-size:17px;font-weight:600}
 .icon-opt{width:32px;height:32px;border-radius:5px;border:1px solid #dde3ea;display:flex;align-items:center;justify-content:center;font-size:16px;cursor:pointer}
 .icon-opt.selected,.icon-opt:hover{border-color:#1a3a5c;background:#e8f0fb}
 .notice{background:#fffbe6;border:1px solid #ffe58f;border-radius:6px;padding:10px 14px;font-size:12px;color:#7d6608;line-height:1.6;margin-bottom:14px}
+/* 이미지 업로드 영역 */
+.img-upload-area{border:2px dashed #ccd4de;border-radius:8px;padding:16px;text-align:center;cursor:pointer;transition:border-color .2s;position:relative;min-height:90px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px}
+.img-upload-area:hover,.img-upload-area.drag{border-color:#1a3a5c;background:#f0f4fb}
+.img-upload-area p{font-size:12px;color:#888;line-height:1.6}
+.img-upload-area strong{font-size:13px;color:#1a3a5c}
+.img-preview{width:100%;max-height:160px;object-fit:contain;border-radius:6px;display:none;margin-top:8px}
+.img-preview.show{display:block}
+.img-clear{font-size:11px;color:#e74c3c;cursor:pointer;margin-top:4px;display:none}
+.img-clear.show{display:inline-block}
 </style>
 </head>
 <body>
@@ -83,7 +95,7 @@ header h1{font-size:17px;font-weight:600}
   <h1>🏭 식품공장 소모품 정보 허브</h1>
   <div class="header-right">
     <div class="status-dot" id="statusDot"></div>
-    <input class="api-input" id="apiUrl" placeholder="Apps Script /exec URL 붙여넣기..." oninput="saveUrl()">
+    <input class="api-input" id="apiUrl" placeholder="Apps Script /exec URL..." oninput="saveUrl()">
     <button class="btn-connect" onclick="loadFromSheet()">연결</button>
   </div>
 </header>
@@ -109,6 +121,7 @@ header h1{font-size:17px;font-weight:600}
   <div class="modal">
     <h2 id="modalTitle">품목 추가</h2>
     <div class="notice" id="sheetNotice" style="display:none">구글 시트가 연결되어 있습니다. 저장 시 시트에 자동 반영됩니다.</div>
+
     <div class="form-2col">
       <div class="form-row"><label>품목명 *</label><input id="f-name" placeholder="예: 볼밸브"></div>
       <div class="form-row"><label>카테고리 *</label>
@@ -121,9 +134,23 @@ header h1{font-size:17px;font-weight:600}
     </div>
     <div class="form-row"><label>스펙 / 규격</label><input id="f-spec" placeholder="예: SUS304, DN15~DN50"></div>
     <div class="form-row"><label>설명 / 용도</label><textarea id="f-desc" placeholder="사용 용도나 주요 특징을 입력하세요"></textarea></div>
-    <div class="form-row"><label>아이콘 선택</label><div class="icon-picker" id="iconPicker"></div></div>
+
+    <!-- 이미지 업로드 -->
+    <div class="form-row">
+      <label>이미지 (캡처 후 Ctrl+V 붙여넣기 또는 클릭해서 파일 선택)</label>
+      <div class="img-upload-area" id="imgUploadArea">
+        <strong>📋 Ctrl+V 로 붙여넣기</strong>
+        <p>윈도우키+Shift+S 캡처 후 여기서 Ctrl+V<br>또는 클릭해서 파일 선택</p>
+        <input type="file" id="imgFileInput" accept="image/*" style="display:none">
+      </div>
+      <img id="imgPreview" class="img-preview" src="" alt="미리보기">
+      <span class="img-clear" id="imgClear" onclick="clearImage()">✕ 이미지 제거</span>
+    </div>
+
+    <div class="form-row"><label>아이콘 선택 (이미지 없을 때 표시)</label><div class="icon-picker" id="iconPicker"></div></div>
+
     <div class="link-section">
-      <h3>판매처 링크 (직접 URL 입력)</h3>
+      <h3>판매처 링크</h3>
       <div class="link-row"><label>🔴 쿠팡</label><input id="f-coupang" placeholder="https://www.coupang.com/..."></div>
       <div class="link-row"><label>🟢 네이버쇼핑</label><input id="f-naver" placeholder="https://search.shopping.naver.com/..."></div>
       <div class="link-row"><label>🟣 기타</label><input id="f-custom" placeholder="기타 판매처 URL"></div>
@@ -140,65 +167,36 @@ header h1{font-size:17px;font-weight:600}
 const ICONS=["🔧","⚡","🔩","💨","⭕","🔄","〰","🌡","⚙","🔗","📦","📄","✏","📋","🏷","🧤","👷","🥼","🧴","🦶","😷","🧹","🔑","💡","🛢","🪛","🔬","📌","🗂","🧲"];
 const catLabel={parts:"공장 부품",office:"사무용품",hygiene:"위생용품"};
 const iconCls={parts:"blue",office:"green",hygiene:"orange"};
-let items=[],currentTab='all',editId=null,selectedIcon=ICONS[0],apiUrl='';
+let items=[],currentTab='all',editId=null,selectedIcon=ICONS[0],apiUrl='',currentImgBase64='';
 
+// ── URL 저장/복원 ──
 function saveUrl(){apiUrl=document.getElementById('apiUrl').value.trim();localStorage.setItem('sheet_api_url',apiUrl);}
-
 function initUrl(){
-  const saved=localStorage.getItem('sheet_api_url')||'';
-  document.getElementById('apiUrl').value=saved;
-  apiUrl=saved;
+  const s=localStorage.getItem('sheet_api_url')||'';
+  document.getElementById('apiUrl').value=s;apiUrl=s;
   if(apiUrl)loadFromSheet();
 }
 
+// ── 시트 연결 (JSONP) ──
 function loadFromSheet(){
   apiUrl=document.getElementById('apiUrl').value.trim();
   if(!apiUrl){alert('Apps Script URL을 먼저 입력해주세요.');return;}
   localStorage.setItem('sheet_api_url',apiUrl);
   document.getElementById('grid').innerHTML='<div class="loading">구글 시트에서 불러오는 중...</div>';
   setDot('');
-
-  const callbackName='_cb'+Date.now();
+  const cbName='_cb'+Date.now();
   const script=document.createElement('script');
-
-  const timer=setTimeout(()=>{
-    setDot('err');
-    document.getElementById('grid').innerHTML='<div class="empty">연결 시간 초과. URL과 배포 설정을 다시 확인해주세요.</div>';
-    cleanup();
-  },8000);
-
-  window[callbackName]=function(data){
-    clearTimeout(timer);
-    items=(data.items||[]).map((it,i)=>({...it,id:i+1}));
-    setDot('ok');
-    render();
-    cleanup();
-  };
-
-  script.onerror=function(){
-    clearTimeout(timer);
-    setDot('err');
-    document.getElementById('grid').innerHTML='<div class="empty">연결 실패.<br>Apps Script URL과 배포 설정을 확인해주세요.</div>';
-    cleanup();
-  };
-
-  function cleanup(){
-    delete window[callbackName];
-    if(script.parentNode)script.parentNode.removeChild(script);
-  }
-
-  script.src=apiUrl+'?callback='+callbackName;
+  const timer=setTimeout(()=>{setDot('err');document.getElementById('grid').innerHTML='<div class="empty">연결 시간 초과.</div>';cleanup();},8000);
+  window[cbName]=function(data){clearTimeout(timer);items=(data.items||[]).map((it,i)=>({...it,id:i+1}));setDot('ok');render();cleanup();};
+  script.onerror=function(){clearTimeout(timer);setDot('err');document.getElementById('grid').innerHTML='<div class="empty">연결 실패. URL과 배포 설정을 확인해주세요.</div>';cleanup();};
+  function cleanup(){delete window[cbName];if(script.parentNode)script.parentNode.removeChild(script);}
+  script.src=apiUrl+'?callback='+cbName;
   document.head.appendChild(script);
 }
+function setDot(s){document.getElementById('statusDot').className='status-dot'+(s?' '+s:'');}
 
-function setDot(s){const d=document.getElementById('statusDot');d.className='status-dot'+(s?' '+s:'');}
-
-function setTab(tab,el){
-  currentTab=tab;
-  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
-  el.classList.add('active');render();
-}
-
+// ── 탭/렌더 ──
+function setTab(tab,el){currentTab=tab;document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));el.classList.add('active');render();}
 function render(){
   const q=document.getElementById('searchInput').value.trim().toLowerCase();
   const filtered=items.filter(it=>(currentTab==='all'||it.cat===currentTab)&&(!q||it.name.toLowerCase().includes(q)||(it.spec||'').toLowerCase().includes(q)||(it.desc||'').toLowerCase().includes(q)));
@@ -214,43 +212,121 @@ function render(){
       nav?`<a class="link-btn naver" href="${nav}" target="_blank">네이버쇼핑</a>`:'',
       cust?`<a class="link-btn custom" href="${cust}" target="_blank">${lbl}</a>`:'',
     ].join('');
+    const imgHtml=it.image
+      ?`<img class="card-img" src="${it.image}" alt="${it.name}">`
+      :`<div class="card-img-placeholder">${it.icon||'📦'}</div>`;
     return `<div class="card">
       <div class="card-del" onclick="delItem(${it.id})" title="삭제">✕</div>
-      <div class="card-top">
-        <div class="icon ${iconCls[it.cat]||'blue'}">${it.icon||'📦'}</div>
-        <div><div class="card-name">${it.name}</div><div class="card-spec">${it.spec||''}</div></div>
+      ${imgHtml}
+      <div class="card-body">
+        <div class="card-top">
+          <div><div class="card-name">${it.name}</div><div class="card-spec">${it.spec||''}</div></div>
+        </div>
+        <span class="badge ${it.cat}">${catLabel[it.cat]||it.cat}</span>
+        <div class="card-desc">${it.desc||''}</div>
+        <div style="margin-bottom:8px"><button class="btn-sm" onclick="openModal(${it.id})">✏ 수정</button></div>
+        <div class="links">${btns||'<span style="font-size:11px;color:#bbb">링크 없음</span>'}</div>
       </div>
-      <span class="badge ${it.cat}">${catLabel[it.cat]||it.cat}</span>
-      <div class="card-desc">${it.desc||''}</div>
-      <div style="margin-bottom:8px"><button class="btn-sm" onclick="openModal(${it.id})">✏ 수정</button></div>
-      <div class="links">${btns||'<span style="font-size:11px;color:#bbb">링크 없음</span>'}</div>
     </div>`;
   }).join('');
 }
 
+// ── 시트 POST ──
 async function postToSheet(payload){
   if(!apiUrl)return;
-  await fetch(apiUrl,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(payload)});
+  try{await fetch(apiUrl,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify(payload)});}
+  catch(e){console.warn('POST 실패',e);}
 }
 
+// ── 삭제 ──
 async function delItem(id){
   if(!confirm('이 품목을 삭제하시겠습니까?'))return;
-  const it=items.find(i=>i.id===id);
-  if(!it)return;
+  const it=items.find(i=>i.id===id);if(!it)return;
   await postToSheet({action:'delete',name:it.name,cat:it.cat});
-  items=items.filter(i=>i.id!==id);
-  render();
+  items=items.filter(i=>i.id!==id);render();
 }
 
+// ── 아이콘 피커 ──
 function buildIconPicker(sel){
   document.getElementById('iconPicker').innerHTML=ICONS.map(ic=>`<div class="icon-opt${ic===sel?' selected':''}" onclick="pickIcon(this,'${ic}')">${ic}</div>`).join('');
 }
 function pickIcon(el,ic){selectedIcon=ic;document.querySelectorAll('.icon-opt').forEach(e=>e.classList.remove('selected'));el.classList.add('selected');}
 
+// ── 이미지 처리 ──
+function fileToBase64(file){
+  return new Promise((res,rej)=>{
+    // 이미지 리사이즈 (최대 600px, 용량 최소화)
+    const img=new Image();
+    const url=URL.createObjectURL(file);
+    img.onload=function(){
+      const MAX=600;
+      let w=img.width,h=img.height;
+      if(w>MAX){h=Math.round(h*MAX/w);w=MAX;}
+      if(h>MAX){w=Math.round(w*MAX/h);h=MAX;}
+      const canvas=document.createElement('canvas');
+      canvas.width=w;canvas.height=h;
+      canvas.getContext('2d').drawImage(img,0,0,w,h);
+      URL.revokeObjectURL(url);
+      res(canvas.toDataURL('image/jpeg',0.75));
+    };
+    img.onerror=rej;
+    img.src=url;
+  });
+}
+
+function setImagePreview(base64){
+  currentImgBase64=base64;
+  const prev=document.getElementById('imgPreview');
+  const clr=document.getElementById('imgClear');
+  prev.src=base64;prev.classList.add('show');
+  clr.classList.add('show');
+  document.getElementById('imgUploadArea').style.display='none';
+}
+
+function clearImage(){
+  currentImgBase64='';
+  const prev=document.getElementById('imgPreview');
+  const clr=document.getElementById('imgClear');
+  prev.src='';prev.classList.remove('show');
+  clr.classList.remove('show');
+  document.getElementById('imgUploadArea').style.display='flex';
+}
+
+// Ctrl+V 붙여넣기
+document.addEventListener('paste',async function(e){
+  if(!document.getElementById('overlay').classList.contains('show'))return;
+  const items=[...e.clipboardData.items];
+  const imgItem=items.find(i=>i.type.startsWith('image/'));
+  if(!imgItem)return;
+  const file=imgItem.getAsFile();
+  const b64=await fileToBase64(file);
+  setImagePreview(b64);
+});
+
+// 클릭해서 파일 선택
+document.getElementById('imgUploadArea').addEventListener('click',()=>document.getElementById('imgFileInput').click());
+document.getElementById('imgFileInput').addEventListener('change',async function(){
+  if(!this.files[0])return;
+  const b64=await fileToBase64(this.files[0]);
+  setImagePreview(b64);
+});
+
+// 드래그 앤 드롭
+const area=document.getElementById('imgUploadArea');
+area.addEventListener('dragover',e=>{e.preventDefault();area.classList.add('drag');});
+area.addEventListener('dragleave',()=>area.classList.remove('drag'));
+area.addEventListener('drop',async e=>{
+  e.preventDefault();area.classList.remove('drag');
+  const file=e.dataTransfer.files[0];
+  if(file&&file.type.startsWith('image/')){const b64=await fileToBase64(file);setImagePreview(b64);}
+});
+
+// ── 모달 ──
 function openModal(id){
   editId=id||null;
   document.getElementById('modalTitle').textContent=id?'품목 수정':'품목 추가';
   document.getElementById('sheetNotice').style.display=apiUrl?'block':'none';
+  clearImage();
   if(id){
     const it=items.find(i=>i.id===id);
     document.getElementById('f-name').value=it.name||'';
@@ -262,6 +338,7 @@ function openModal(id){
     document.getElementById('f-custom').value=it.custom||'';
     document.getElementById('f-custom-label').value=it.customLabel||'';
     selectedIcon=it.icon||ICONS[0];
+    if(it.image)setImagePreview(it.image);
   }else{
     ['f-name','f-spec','f-desc','f-coupang','f-naver','f-custom','f-custom-label'].forEach(fid=>document.getElementById(fid).value='');
     document.getElementById('f-cat').value='parts';
@@ -282,6 +359,7 @@ async function saveItem(){
     spec:document.getElementById('f-spec').value.trim(),
     desc:document.getElementById('f-desc').value.trim(),
     icon:selectedIcon,
+    image:currentImgBase64,
     coupang:document.getElementById('f-coupang').value.trim(),
     naver:document.getElementById('f-naver').value.trim(),
     custom:document.getElementById('f-custom').value.trim(),
